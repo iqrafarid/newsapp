@@ -1,0 +1,477 @@
+import React, { Component } from "react";
+import NewsItem from "./NewsItem";
+import Spinner from "./Spinner";
+import PropTypes from "prop-types";
+import InfiniteScroll from "react-infinite-scroll-component";
+
+export class News extends Component {
+  static defaultProps = {
+    pageSize: 7,
+    category: "general",
+  };
+
+  static propTypes = {
+    pageSize: PropTypes.number,
+    category: PropTypes.string,
+  };
+  articles = [
+    {
+      source: {
+        id: null,
+        name: "Arcraiders.com",
+      },
+      author: null,
+      title: "January Update 1.13.0 - ARC Raiders",
+      description:
+        "ARC Raiders is a multiplayer extraction adventure, set in a lethal future earth, ravaged by a mysterious mechanized threat known as ARC.",
+      url: "https://arcraiders.com/news/patch-notes-1-13-0",
+      urlToImage:
+        "https://storage.googleapis.com/web-arc-raiders-cms-assets/temp/social/arc-raiders-social.png",
+      publishedAt: "2026-01-27T10:08:26Z",
+      content:
+        "Internet connection, Embark ID user account (+13), third-party platform account, and acceptance of the Embark Terms of Service and End User License Agreement are required to play, see our user terms:… [+1363 chars]",
+    },
+    {
+      source: {
+        id: null,
+        name: "BBC News",
+      },
+      author: null,
+      title: "Trump raises US tariffs on South Korea imports to 25% - BBC",
+      description:
+        'Trump has accused Seoul of "not living up" to a trade deal that was reached last year.',
+      url: "https://www.bbc.com/news/articles/cwyw3ynwe37o",
+      urlToImage:
+        "https://ichef.bbci.co.uk/news/1024/branded_news/5081/live/22f93670-fb18-11f0-a2c0-71839ce781f8.jpg",
+      publishedAt: "2026-01-27T09:56:04Z",
+      content:
+        'US President Donald Trump has announced he is raising tariffs on South Korean imports to 25% after accusing Seoul of "not living up" to a trade deal reached last year.\r\nIn a post on social media, Tru… [+3127 chars]',
+    },
+    {
+      source: {
+        id: null,
+        name: "SFGate",
+      },
+      author: "Christopher Renstrom",
+      title: "Horoscope for Tuesday, 01/27/26 by Christopher Renstrom - SFGATE",
+      description:
+        "VIRGO (Aug. 22 - Sept. 21): Don't try to force a fit. If a deal or agreement isn't coming together easily then there's probably good reason for it.",
+      url: "https://www.sfgate.com/horoscope/article/horoscope-tuesday-01-27-26-christopher-renstrom-21312987.php",
+      urlToImage: "https://s.hdnux.com/photos/47/72/12/10461851/6/rawImage.jpg",
+      publishedAt: "2026-01-27T06:13:44Z",
+      content:
+        "Star-crossed lovers?PlentyOfFish sorted through 150,000 users to find trends in matches between certain astrological signs. Who's your best match? Click through to find out. \r\nAries, March 21 to Apri… [+7190 chars]",
+    },
+    {
+      source: {
+        id: null,
+        name: "Yahoo Entertainment",
+      },
+      author: "Riley Morgan",
+      title:
+        "Aryna Sabalenka 'humbles' teen phenom as rival falls foul of strict Aus Open rule - Yahoo News Australia",
+      description:
+        "Aryna Sabalenka is looking to reach her fourth straight Australian Open final. Find out more here.",
+      url: "https://au.news.yahoo.com/aryna-sabalenka-crushes-teen-phenom-as-iga-swiatek-falls-foul-of-strict-australian-open-rule-044524118.html",
+      urlToImage:
+        "https://s.yimg.com/ny/api/res/1.2/pxaYt.mC7n_h5TLyIOhBkg--/YXBwaWQ9aGlnaGxhbmRlcjt3PTEyMDA7aD02NzU7Y2Y9d2VicA--/https://s.yimg.com/os/creatr-uploaded-images/2026-01/8cbbe5b0-fb38-11f0-afe7-bc4e7d18721e",
+      publishedAt: "2026-01-27T04:45:00Z",
+      content:
+        "World No.1 Aryna Sabalenka has proven why she is still the player to beat at this year's Australian Open having raised her game to crush Iva Jovic. While Iga Swiatek was left stranded at Melbourne Pa… [+2745 chars]",
+    },
+    {
+      source: {
+        id: null,
+        name: "BBC News",
+      },
+      author: null,
+      title:
+        "Chris Mason: Both Tories and Labour feel the Reform heebie-jeebies - BBC",
+      description:
+        "Both of Westminster's mega brands, Labour and the Conservatives, are feeling discombobulated, the BBC's political editor writes.",
+      url: "https://www.bbc.com/news/articles/c5yv97e7j5lo",
+      urlToImage:
+        "https://ichef.bbci.co.uk/news/1024/branded_news/36e1/live/aeddc6d0-fb2f-11f0-b385-5f48925de19a.jpg",
+      publishedAt: "2026-01-27T03:50:27Z",
+      content:
+        "Chris MasonPolitical editor\r\nBoth of Westminster's mega brands, Labour and the Conservatives, feel discombobulated and the discombobulator-in-chief is the Reform UK leader, Nigel Farage.\r\nThe thing t… [+2865 chars]",
+    },
+    {
+      source: {
+        id: "nfl-news",
+        name: "NFL News",
+      },
+      author: null,
+      title:
+        "Marc Ross: 'McCarthy probably would have been a better fit for an organization like Tennessee... but you can't argue with what he's done' | 'The Insiders' - NFL.com",
+      description:
+        "\u003Cp\u003ENFL Network analyst Marc Ross analyzes the Pittsburgh Steelers' decision to hire head coach Mike McCarthy after former head coach Mike Tomlin stepped down after 19 seasons.\u003C/p\u003E",
+      url: "https://www.nfl.com/videos/marc-ross-mccarthy-probably-would-have-been-a-better-fit-for-an-organization-like-tennessee-but-you-can-t-argue-with-what-he-s-done-the-insiders",
+      urlToImage:
+        "https://static.www.nfl.com/image/upload/t_editorial_landscape_12_desktop/league/fiyignupcop9i4ulct1v",
+      publishedAt: "2026-01-27T01:00:22Z",
+      content: null,
+    },
+    {
+      source: {
+        id: null,
+        name: "BBC News",
+      },
+      author: null,
+      title: "Menopause linked to Alzheimer's-like brain changes - BBC",
+      description:
+        "Menopause is linked to a loss of grey matter in regions involved with memory and emotion, study suggests.",
+      url: "https://www.bbc.com/news/articles/c9qpp1g5ylvo",
+      urlToImage:
+        "https://ichef.bbci.co.uk/news/1024/branded_news/dd77/live/8b531fd0-fae9-11f0-a422-4ba8a094a8fa.jpg",
+      publishedAt: "2026-01-27T00:04:46Z",
+      content:
+        "Michelle RobertsDigital health editor\r\nThe menopause is linked to changes in the brain similar to those seen in Alzheimer's, according to a large UK study.\r\nThe loss of grey matter in areas involved … [+2859 chars]",
+    },
+    {
+      source: {
+        id: "nbc-news",
+        name: "NBC News",
+      },
+      author: "Aria Bendix",
+      title:
+        "Dozens of CDC databases are not being updated — most related to vaccines, study finds - NBC News",
+      description:
+        "Nearly half of the databases that the CDC used to update — tracking health information like Covid vaccination rates and RSV hospitalizations — have been paused, according to new research.",
+      url: "https://www.nbcnews.com/health/health-news/cdc-databases-not-updated-vaccines-study-rcna255467",
+      urlToImage:
+        "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2025-10/251013-cdc-mb-0631-0a730e.jpg",
+      publishedAt: "2026-01-26T22:41:15Z",
+      content:
+        "Nearly half of the databases that the Centers for Disease Control and Prevention used to update regularly surveillance systems that tracked public health information like Covid vaccination rates and … [+6187 chars]",
+    },
+    {
+      source: {
+        id: null,
+        name: "Rolling Stone",
+      },
+      author: "Andy Greene",
+      title:
+        "Neil Young Trashes Amazon, Gives His Complete Musical Catalog to Greenland for Free - Rolling Stone",
+      description:
+        "Neil Young has escalated his way against Amazon due to Jeff Bezos' support of Trump, and is giving his music to the people of Greenland.",
+      url: "http://www.rollingstone.com/music/music-news/neil-young-trashes-amazon-greenland-free-music-1235505119/",
+      urlToImage:
+        "https://www.rollingstone.com/wp-content/uploads/2026/01/neil-young-amazon.jpg?crop=0px%2C21px%2C1800px%2C1014px&resize=1600%2C900",
+      publishedAt: "2026-01-26T22:28:44Z",
+      content:
+        "Back in October, Neil Youngpledged to remove all of his music from Amazon. And in a recent post on the Neil Young Archives, he said he’s sticking with the plan.\r\n“Amazon is owned by Jeff Bezos, a bil… [+2791 chars]",
+    },
+    {
+      source: {
+        id: null,
+        name: "Whitehouse.gov",
+      },
+      author: null,
+      title:
+        "President Trump Delivers Largest Tax Refund Season in U.S. History - The White House (.gov)",
+      description:
+        "As tax season kicks off, millions of Americans are poised to receive significantly larger tax refunds thanks to President Donald J. Trump’s landmark",
+      url: "https://www.whitehouse.gov/articles/2026/01/president-trump-delivers-largest-tax-refund-season-in-u-s-history/",
+      urlToImage:
+        "https://www.whitehouse.gov/wp-content/uploads/2025/03/WH47-Social-Share-Card.jpg",
+      publishedAt: "2026-01-26T22:21:10Z",
+      content:
+        "As tax season kicks off, millions of Americans are poised to receive significantly larger tax refunds thanks to President Donald J. Trumps landmark Working Families Tax Cuts Act which every Democrat … [+2417 chars]",
+    },
+    {
+      source: {
+        id: null,
+        name: "9to5google.com",
+      },
+      author: "Abner Li",
+      title:
+        "This is Android 17’s blur, new screen recorder, & more in leaked screenshots [Gallery] - 9to5Google",
+      description:
+        "The Android 17 leaks continue today with a preview at the upcoming blur effect for System UI, as well as functional changes and updates.",
+      url: "http://9to5google.com/2026/01/26/android-17-leak/",
+      urlToImage:
+        "https://i0.wp.com/9to5google.com/wp-content/uploads/sites/4/2025/03/Android-Bot-minifig-1.jpg?resize=1200%2C628&quality=82&strip=all&ssl=1",
+      publishedAt: "2026-01-26T22:10:00Z",
+      content:
+        "The Android 17 leaks continue today with a preview of the upcoming blur effect for System UI, as well as functional changes and updates.\r\nRKBDI provided us with an early look at an internal Android 1… [+1388 chars]",
+    },
+    {
+      source: {
+        id: null,
+        name: "The Seattle Times",
+      },
+      author: "Bob Condotta",
+      title:
+        "Why Seahawks’ NFC title win was historic and fortunate | Four Downs - The Seattle Times",
+      description:
+        "The Seahawks were a bit fortunate at a few key moments against the Rams in the NFC Championship Game. That and more in the latest Four Downs.",
+      url: "https://www.seattletimes.com/sports/seahawks/why-seahawks-nfc-title-win-was-historic-and-fortunate-four-downs/",
+      urlToImage:
+        "https://images.seattletimes.com/wp-content/uploads/2026/01/01262026_Seahawks-Macdonald_tzr_131853.jpg?d=1200x630",
+      publishedAt: "2026-01-26T21:38:03Z",
+      content:
+        "An hour or so before Sundays NFC title game, the two participants in one of the most iconic phrases in Seahawks history Richard Sherman and Tom Brady reunited on the surface of Lumen Field.\r\nBrady wa… [+6619 chars]",
+    },
+    {
+      source: {
+        id: "the-wall-street-journal",
+        name: "The Wall Street Journal",
+      },
+      author: "The Wall Street Journal",
+      title:
+        "Gold and Silver Surge to Records, Buoyed by Concerns Over Tariffs, Government Shutdown - The Wall Street Journal",
+      description: null,
+      url: "https://www.wsj.com/finance/stocks/global-stocks-markets-dow-news-01-26-2026-4cf2acfa",
+      urlToImage: null,
+      publishedAt: "2026-01-26T21:31:00Z",
+      content: null,
+    },
+    {
+      source: {
+        id: null,
+        name: "World Health Organization",
+      },
+      author: null,
+      title:
+        "Marburg virus disease - Ethiopia - World Health Organization (WHO)",
+      description:
+        "On 26 January 2026, the Ministry of Health of Ethiopia declared the end of the Marburg virus disease (MVD) outbreak. This declaration came after two consecutive incubation periods (a total of 42 days) since the last person confirmed with MVD died and was give…",
+      url: "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON592",
+      urlToImage: null,
+      publishedAt: "2026-01-26T20:46:01Z",
+      content:
+        "Situation at a glance\r\nOn 26 January 2026, the Ministry of Health of Ethiopia declared the end of the Marburg virus disease (MVD) outbreak. This declaration came after two consecutive incubation peri… [+18711 chars]",
+    },
+    {
+      source: {
+        id: "politico",
+        name: "Politico",
+      },
+      author: "Jasper Goodman, Meredith Lee Hill",
+      title:
+        "Marshall does not plan to offer credit card amendment at crypto markup - Politico",
+      description:
+        "The amendment would have pitted the finance industry against major retailers and jeopardized passage of landmark crypto legislation.",
+      url: "https://www.politico.com/live-updates/2026/01/26/congress/marshall-credit-card-amendment-crypto-markup-00746918",
+      urlToImage:
+        "https://www.politico.com/dims4/default/d00ca85/2147483647/resize/1200x/quality/90/?url=https%3A%2F%2Fstatic.politico.com%2F07%2F4c%2Ff20f31cf4fd1a5d8551789ee0e66%2Fhttps-delivery-gettyimages.com%2Fdownloads%2F2225268463",
+      publishedAt: "2026-01-26T19:52:32Z",
+      content: null,
+    },
+    {
+      source: {
+        id: null,
+        name: "ZME Science",
+      },
+      author: "Emily Gardner",
+      title:
+        "Scientists Finally Figured Out How Much Groundwater There Is Under the US and It Is Enough to Fill the Great Lakes 13 Times Over - ZME Science",
+      description:
+        "Researchers used 1 million data points and a machine learning algorithm to estimate groundwater stores with higher resolution than ever before.",
+      url: "https://www.zmescience.com/science/news-science/us-groundwater-figures/",
+      urlToImage:
+        "https://cdn.zmescience.com/wp-content/uploads/2026/01/Figure2-for-web-1200x675-1.jpg",
+      publishedAt: "2026-01-26T19:19:05Z",
+      content:
+        "Its not easy to determine how much water there is across a landscape. A measly 1% of Earths freshwater is on the surface, where it can be seen and measured with relative ease. But beneath that, measu… [+5190 chars]",
+    },
+    {
+      source: {
+        id: null,
+        name: "NPR",
+      },
+      author: "Hanna Palamarenko",
+      title:
+        "Ukrainians are sharing hacks online on how to survive winter power cuts - NPR",
+      description:
+        "After repeated Russian attacks on Ukraine's energy grid, Ukrainians face long outages during a cold winter at war. On social media, Ukrainians share tips for keeping warm at home.",
+      url: "https://www.npr.org/2026/01/26/nx-s1-5686455/ukraine-winter-power-outage",
+      urlToImage:
+        "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/4720x2655+0+246/resize/1400/quality/85/format/jpeg/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2F14%2Ffc%2Fe93ff1dd449d8212076780a65e52%2Fgettyimages-2255608281.jpg",
+      publishedAt: "2026-01-26T18:24:44Z",
+      content:
+        "KYIV After repeated Russian attacks on Ukraine's energy grid, Ukrainians are facing long cuts to heating, electricity and water during the coldest winter since Russia's full-scale invasion nearly fou… [+4424 chars]",
+    },
+    {
+      source: {
+        id: null,
+        name: "Variety",
+      },
+      author: "Ellise Shafer",
+      title:
+        "‘Hacks’ Star Meg Stalter Deletes TikTok After Claiming New U.S. Ownership Is Blocking Videos About ICE; Platform Says Disruption Is Due to Power Outage - Variety",
+      description:
+        '"Hacks" breakout Meg Stalter has deleted her TikTok account after claiming that the app\'s new ownership is censoring videos critical of ICE.',
+      url: "https://variety.com/2026/digital/news/hacks-meg-stalter-deletes-tiktok-claims-censoring-ice-videos-1236641121/",
+      urlToImage:
+        "https://variety.com/wp-content/uploads/2026/01/meg.jpg?crop=0px%2C18px%2C1000px%2C562px&resize=1000%2C563",
+      publishedAt: "2026-01-26T18:22:00Z",
+      content:
+        "“Hacks” breakout Meg Stalter has deleted her TikTok account after claiming that the app’s new ownership is censoring videos criticizing ICE. However, the platform has pointed to a power outage at a U… [+3157 chars]",
+    },
+  ];
+   capitalizeFirstLetter =  (string)=>{
+    return string.charAt(0).toUpperCase()+string.slice(1);
+  }
+  constructor(props) {
+    super(props);
+    console.log("Hello i am constructor from news coponent");
+    this.state = {
+      articles: [],
+      loading: false,
+      page: 1,
+      totalResults:0
+    };
+    document.title=`${this.capitalizeFirstLetter(this.props.category)}-Newsly `
+  }
+
+  
+
+  async updateNews(props) {
+    this.props.setProgress(10);
+    const url = `https://newsapi.org/v2/top-headlines?country=us&category=${this.props.category}&apiKey=${this.props.apiKey}&page=${this.state.page}&pageSize=${this.props.pageSize}`;
+    this.setState({ loading: true });
+     this.props.setProgress(30);
+    let data = await fetch(url);
+    this.props.setProgress(60);
+    let parseData = await data.json();
+    console.log(parseData);
+    this.props.setProgress(80);
+    this.setState({
+      articles: parseData.articles,
+      totalResults: parseData.totalResults,
+      loading: false,
+    });
+    this.props.setProgress(100);
+  }
+
+  fetchMoreData = async() => {
+   
+    this.setState({page:this.state.page+1});
+     const url = `https://newsapi.org/v2/top-headlines?country=us&category=${this.props.category}&apiKey=${this.props.apiKey}&page=${this.state.page}&pageSize=${this.props.pageSize}`;
+    
+    let data =  await fetch(url);
+    let parseData = await data.json();
+    console.log(parseData);
+    this.setState({
+      articles: this.state.articles.concat(parseData.articles),
+      totalResults: parseData.totalResults
+    });
+  };
+
+  async componentDidMount() {
+    //  let url=`https://newsapi.org/v2/top-headlines?country=us&category=${this.props.category}&apiKey=b8e40ea33e1344b5b11f6daaa1a35795&page=1&pageSize=${this.props.pageSize}`;
+    //  this.setState({loading:true});
+    //  let data = await fetch(url);
+    //  let parseData = await data.json();
+    //  console.log(parseData);
+    //  this.setState({articles :parseData.articles, totalResults : parseData.totalResults, loading:false})
+    this.updateNews();
+  }
+
+  //*handleNextClick = async () => {
+    //  if(this.state.page>Math.ceil(this.state.totalResults/this.props.pageSize)){
+
+    //  }else{
+    //let url = `https://newsapi.org/v2/top-headlines?country=us&category=${this.props.category}&apiKey=b8e40ea33e1344b5b11f6daaa1a35795&page=${this.state.page + 1}&pageSize=${this.props.pageSize}`;
+
+    //  this.setState({loading:true});
+    // let data = await fetch(url);
+    // let parseData = await data.json();
+
+    // this.setState({
+    //   page: this.state.page + 1,
+    //    articles: parseData.articles,
+    //    loading:false
+    //  });
+    //}
+   // this.setState({ page: this.state.page + 1 });
+    //this.updateNews();
+  //};
+
+  //handlePreviousClick = async () => {
+    // let url = `https://newsapi.org/v2/top-headlines?country=us&category=${this.props.category}&apiKey=b8e40ea33e1344b5b11f6daaa1a35795&page=${this.state.page - 1}&pageSize=${this.props.pageSize}`;
+    //this.setState({loading:true});
+    //let data = await fetch(url);
+    //let parseData = await data.json();
+
+    //this.setState({
+    // page: this.state.page - 1,
+    // articles: parseData.articles,
+    //loading:false
+    //});
+   // this.setState({ page: this.state.page - 1 });
+    //this.updateNews();
+ // };  
+
+  render() {
+    return (
+      < >
+        <h1 className="text-center">Newsly-Top Headlines</h1> 
+
+      {this.state.loading && <Spinner />}
+
+        <InfiniteScroll
+  dataLength={this.state.articles.length}
+  next={this.fetchMoreData}
+  hasMore={this.state.articles.length < this.state.totalResults}
+  loader={<Spinner />}
+>
+  <div className="container ">
+       <div className="row">
+    {this.state.articles.map((element) => {
+      return (
+        <div className="col-md-3 mb-4" key={element.url}>
+          <NewsItem
+            title={element.title}
+            description={
+              element.description
+                ? element.description.slice(0, 88)
+                : ""
+            }
+            imageUrl={
+              element.urlToImage
+                ? element.urlToImage
+                : "https://storage.googleapis.com/web-arc-raiders-cms-assets/temp/social/arc-raiders-social.png"
+            }
+            newsUrl={element.url}
+            author={element.author}
+            date={element.publishedAt}
+            source={element.source.name}
+          />
+        </div>
+      );
+    })}
+  </div>
+  </div>
+ 
+</InfiniteScroll>
+
+        {/*<div className="container d-flex justify-content-between">
+          <button
+            className="btn btn-primary me-md-2"
+            disabled={this.state.page <= 1}
+            type="button"
+            onClick={this.handlePreviousClick}
+          >
+            &larr; Previous
+          </button>
+          <button
+            className="btn btn-primary"
+            disabled={
+              this.state.page >
+              Math.ceil(this.state.totalResults / this.props.pageSize)
+            }
+            type="button"
+            onClick={this.handleNextClick}
+          >
+            Next &rarr;
+          </button>
+        </div>*/}
+      </>
+    );
+  }
+}
+
+export default News;
