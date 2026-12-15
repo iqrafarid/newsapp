@@ -32,7 +32,7 @@ export class News extends Component {
   }
 
   buildUrl = (page) => {
-    return `https://gnews.io/api/v4/top-headlines?category=${this.props.category}&lang=en&country=us&max=${this.props.pageSize}&page=${page}&apikey=${this.props.apiKey}`;
+    return `/api/news?category=${this.props.category}&max=${this.props.pageSize}&page=${page}`;
   };
 
   async updateNews() {
@@ -108,7 +108,7 @@ export class News extends Component {
                       imageUrl={
                         element.image
                           ? element.image
-                          : "https://via.placeholder.com/400x250?text=No+Image"
+                          : "https://placehold.co/400x250?text=No+Image"
                       }
                       newsUrl={element.url}
                       author={element.author || "Unknown"}
