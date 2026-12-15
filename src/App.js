@@ -1,9 +1,8 @@
-import logo from './logo.svg';
 import './App.css';
 import Navbar from './component/Navbar';
 import React, { Component } from 'react'
 import News from './component/News';
-import {BrowserRouter as Router , Routes, Route , Link} from "react-router-dom";
+import {BrowserRouter as Router , Routes, Route} from "react-router-dom";
 import LoadingBar from "react-top-loading-bar"; 
 export default class App extends Component {
   apiKey= process.env.REACT_APP_NEWS_API
@@ -39,12 +38,7 @@ export default class App extends Component {
           <Route exact path="/technology" element={<News setProgress={this.setProgress} apiKey={this.apiKey} key="technology" pageSize={5} category="technology" />} />
         </Routes>
       </Router>
- 
-  
 
-
-
-        
       </div>
     )
   }
